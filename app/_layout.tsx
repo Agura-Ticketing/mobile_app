@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/components/useColorScheme';
+import SplashScreenComponent from '../components/SplashScreen';
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -15,7 +16,7 @@ export {
 
 export const unstable_settings = {
   // Ensure that reloading on `/modal` keeps a back button present.
-  initialRouteName: '(tabs)',
+  initialRouteName: 'index',
 };
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
@@ -39,7 +40,7 @@ export default function RootLayout() {
   }, [loaded]);
 
   if (!loaded) {
-    return null;
+    return <SplashScreenComponent />;
   }
 
   return <RootLayoutNav />;
@@ -51,8 +52,17 @@ function RootLayoutNav() {
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="signup" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="register-gmail" options={{headerShown:false}}/>
+        <Stack.Screen name="login" options={{headerShown:false}}/>
+        <Stack.Screen name="forgot-password" options={{headerShown:false}}/>
+        <Stack.Screen name="reset-password" options={{headerShown:false}}/>
+        <Stack.Screen name="account-verification" options={{headerShown:false}}/>
+        <Stack.Screen name="personal-info" options={{headerShown:false}}/>
+        <Stack.Screen name="event-categories" options={{headerShown:false}}/>
       </Stack>
     </ThemeProvider>
   );
