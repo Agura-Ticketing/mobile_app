@@ -1,53 +1,17 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { View, Text, Image, StyleSheet, TouchableOpacity, Dimensions, Animated, Easing } from 'react-native';
-
+import { brand } from '@/constants/Colors';
 const { width } = Dimensions.get('window');
 const images = [
   require('../../assets/images/m1.png'),
   require('../../assets/images/m2.png'),
 ];
 
-export default function OnboardingScreen() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const fadeAnim = useRef(new Animated.Value(1)).current;
-  const nextFadeAnim = useRef(new Animated.Value(0)).current;
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      // Fade out current, fade in next
-      Animated.parallel([
-        Animated.timing(fadeAnim, {
-          toValue: 0,
-          duration: 500,
-          useNativeDriver: true,
-          easing: Easing.linear,
-        }),
-        Animated.timing(nextFadeAnim, {
-          toValue: 1,
-          duration: 500,
-          useNativeDriver: true,
-          easing: Easing.linear,
-        }),
-      ]).start(() => {
-        setActiveIndex((prev) => {
-          const next = (prev + 1) % images.length;
-          // Reset opacities for next cycle
-          fadeAnim.setValue(1);
-          nextFadeAnim.setValue(0);
-          return next;
-        });
-      });
-    }, 2000);
-    return () => clearInterval(interval);
-  }, [fadeAnim, nextFadeAnim]);
-
-  // Calculate next image index
-  const nextIndex = (activeIndex + 1) % images.length;
-
-  return <Text style={{color: 'red'}}>Test Render</Text>;
+export default function TabIndex() {
+  return null;
 }
 
-const MAGENTA = '#D6006D';
 
 const styles = StyleSheet.create({
   container: {
@@ -92,7 +56,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 6,
   },
   activeDot: {
-    backgroundColor: MAGENTA,
+    backgroundColor:brand.primary,
     width: 32,
   },
   inactiveDot: {
@@ -108,13 +72,13 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   agura: {
-    color: MAGENTA,
+    color: brand.primary,
     fontWeight: 'bold',
   },
   underline: {
     width: 80,
     height: 6,
-    backgroundColor: MAGENTA,
+    backgroundColor: brand.primary,
     borderRadius: 6,
     alignSelf: 'center',
     marginBottom: 16,
@@ -132,7 +96,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
   loginButton: {
-    backgroundColor: MAGENTA,
+    backgroundColor: brand.primary,
     borderRadius: 32,
     paddingVertical: 16,
     paddingHorizontal: 40,
@@ -150,7 +114,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 40,
   },
   signupText: {
-    color: MAGENTA,
+    color: brand.primary,
     fontSize: 18,
     fontWeight: 'bold',
   },

@@ -1,6 +1,14 @@
 const tintColorLight = '#2f95dc';
 const tintColorDark = '#fff';
 
+export const brand = {
+
+       primary: "#D6006D",
+       secondary: "#",
+      
+
+}
+
 export default {
   light: {
     text: '#000',

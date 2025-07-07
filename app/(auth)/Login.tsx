@@ -2,13 +2,28 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, Dimensions, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { brand } from '@/constants/Colors';
 
 const { width } = Dimensions.get('window');
-const MAGENTA = '#D6006D';
 
-export default function ForgotPasswordScreen() {
+
+function InputField({ placeholder, secureTextEntry = false, value, onChangeText }: any) {
+  return (
+    <TextInput
+      style={styles.input}
+      placeholder={placeholder}
+      placeholderTextColor="#ccc"
+      secureTextEntry={secureTextEntry}
+      value={value}
+      onChangeText={onChangeText}
+    />
+  );
+}
+
+export default function LoginScreen() {
   const router = useRouter();
   const [user, setUser] = useState('');
+  const [password, setPassword] = useState('');
 
   return (
     <ScrollView contentContainerStyle={styles.scrollContainer} showsVerticalScrollIndicator={false}>
@@ -18,24 +33,26 @@ export default function ForgotPasswordScreen() {
           <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
             <Ionicons name="arrow-back" size={32} color="#fff" />
           </TouchableOpacity>
-          <Text style={styles.heading}>Forgot Password</Text>
+          <Text style={styles.heading}>Login</Text>
         </View>
-        {/* Description */}
-        <Text style={styles.description}>
-          Enter your phone number or email to receive the ressetion code for account recovery
-        </Text>
-        {/* Input Field */}
-        <TextInput
-          style={styles.input}
-          placeholder="Phone Number or Gmail"
-          placeholderTextColor="#ccc"
-          value={user}
-          onChangeText={setUser}
-        />
-        {/* Send Button */}
-        <TouchableOpacity style={styles.sendButton} onPress={() => router.push('/reset-password')}>
-          <Text style={styles.sendText}>Send Verification Code</Text>
+       
+        <InputField placeholder="Phone Number or Gmail" value={user} onChangeText={setUser} />
+        <InputField placeholder="Password" value={password} onChangeText={setPassword} secureTextEntry />
+        
+     
+        <TouchableOpacity style={styles.forgotButton} onPress={() => router.push('./ForgotPasswordScreen')}>
+          <Text style={styles.forgotText}>Forgot Password</Text>
         </TouchableOpacity>
+
+       
+        <TouchableOpacity style={styles.loginButton}>
+          <Text style={styles.loginText}>Login</Text>
+        </TouchableOpacity>
+      
+        <Text style={styles.footer}>
+          Don't have an account ?{' '}
+          <Text style={styles.signup} onPress={() =>router.push('/(auth)/SignUp')}>Signup</Text>
+        </Text>
       </View>
     </ScrollView>
   );
@@ -68,12 +85,6 @@ const styles = StyleSheet.create({
     fontSize: 26,
     fontWeight: 'bold',
   },
-  description: {
-    color: '#ccc',
-    fontSize: 16,
-    textAlign: 'center',
-    marginBottom: 32,
-  },
   input: {
     width: '100%',
     backgroundColor: '#222',
@@ -82,10 +93,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     color: '#fff',
     fontSize: 18,
-    marginBottom: 28,
+    marginBottom: 18,
   },
-  sendButton: {
-    backgroundColor: MAGENTA,
+  forgotButton: {
+    alignSelf: 'flex-start',
+    marginBottom: 18,
+  },
+  forgotText: {
+    color: '#fff',
+    fontSize: 15,
+  },
+  loginButton: {
+    backgroundColor: brand.primary,
     borderRadius: 32,
     paddingVertical: 18,
     width: '100%',
@@ -93,9 +112,19 @@ const styles = StyleSheet.create({
     marginTop: 8,
     marginBottom: 28,
   },
-  sendText: {
+  loginText: {
     color: '#fff',
     fontSize: 20,
     fontWeight: 'bold',
   },
-});
+  footer: {
+    color: '#fff',
+    fontSize: 16,
+    textAlign: 'center',
+    marginTop: 12,
+  },
+  signup: {
+    color: brand.primary,
+    fontWeight: 'bold',
+  },
+}); 

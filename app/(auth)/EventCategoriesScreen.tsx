@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Dimensions, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { brand } from '@/constants/Colors';
 
 const { width } = Dimensions.get('window');
-const MAGENTA = '#D6006D';
+
 const DARK = '#222';
 
 const categories = [
@@ -81,8 +82,8 @@ export default function EventCategoriesScreen() {
             />
           </View>
         </View>
-        {/* Save Button */}
-        <TouchableOpacity style={styles.saveButton}>
+        
+        <TouchableOpacity style={styles.saveButton}  onPress={() => router.push('../../Home/UpcomingEventsScreen')}>
           <Text style={styles.saveText}>Save Information</Text>
         </TouchableOpacity>
       </View>
@@ -93,7 +94,7 @@ export default function EventCategoriesScreen() {
 function CategoryCircle({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
   return (
     <TouchableOpacity
-      style={[styles.categoryCircle, { backgroundColor: selected ? MAGENTA : DARK }]}
+      style={[styles.categoryCircle, { backgroundColor: selected ? brand.primary : DARK }]}
       onPress={onPress}
       activeOpacity={0.8}
     >
@@ -165,7 +166,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   saveButton: {
-    backgroundColor: MAGENTA,
+    backgroundColor: brand.primary,
     borderRadius: 32,
     paddingVertical: 18,
     width: '100%',

@@ -2,9 +2,10 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Image, Dimensions, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { brand } from '@/constants/Colors';
 
 const { width } = Dimensions.get('window');
-const MAGENTA = '#D6006D';
+
 const router=useRouter()
 
 function SocialButton({ icon, text, color, onPress }: { icon: React.ReactNode; text: string; color?: string; onPress?: () => void }) {
@@ -25,23 +26,23 @@ export default function SignUpScreen({ navigation }: any) {
           <TouchableOpacity style={styles.backButton} onPress={() =>router.back()}>
             <Ionicons name="arrow-back" size={32} color="#fff" />
           </TouchableOpacity>
-          <Text style={styles.heading}>Don’t Have Account ?</Text>
+          <Text style={styles.heading}>Don't Have Account ?</Text>
         </View>
-        {/* Illustration */}
+        
         <Image
-          source={require('../assets/images/signup.png')}
+          source={require('../../assets/images/signup.png')}
           style={styles.illustration}
           resizeMode="contain"
         />
-        {/* Title */}
+        
         <Text style={styles.title}>
           Buy your <Text style={styles.magenta}>Event ticket</Text> with Agura Platform
         </Text>
-        {/* Subtitle */}
+      
         <Text style={styles.subtitle}>
           Sign up to our app and start buying your ticket easily and faster
         </Text>
-        {/* Social Buttons */}
+        
         <View style={styles.socials}>
           <SocialButton
             icon={<Ionicons name="logo-apple" size={28} color="#000" />}
@@ -54,16 +55,16 @@ export default function SignUpScreen({ navigation }: any) {
           <SocialButton
             icon={<Ionicons name="mail" size={28} color="#EA4335" />}
             text="Register with Gmail"
-            onPress={() => router.push('/register-gmail')}
+            onPress={() => router.push('/(auth)/RegisterGmailScreen')}
           />
           <SocialButton
-            icon={<Ionicons name="call" size={28} color={MAGENTA} />}
+            icon={<Ionicons name="call" size={28} color={brand.primary} />}
             text="Register with Phone"
           />
         </View>
         {/* Footer */}
         <Text style={styles.footer}>
-          Already have an account ? <Text style={styles.login} onPress={() => router.push('/login')}>Login</Text>
+          Already have an account ? <Text style={styles.login} onPress={() => router.push('/(auth)/Login')}>Login</Text>
         </Text>
       </View>
     </ScrollView>
@@ -93,9 +94,12 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   heading: {
-    color: '#fff',
-    fontSize: 26,
+    fontSize: 22,
     fontWeight: 'bold',
+    color: '#fff',
+    marginBottom: 8,
+    marginTop: 8,
+    textAlign: 'center',
   },
   illustration: {
     width: width * 0.8,
@@ -104,25 +108,25 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   title: {
-    color: '#fff',
-    fontSize: 24,
+    fontSize: 18,
     fontWeight: 'bold',
+    color: '#fff',
     textAlign: 'center',
-    marginBottom: 8,
+    marginBottom: 6,
   },
   magenta: {
-    color: MAGENTA,
+    color: brand.primary,
     fontWeight: 'bold',
   },
   subtitle: {
+    fontSize: 14,
     color: '#ccc',
-    fontSize: 15,
     textAlign: 'center',
-    marginBottom: 24,
+    marginBottom: 12,
   },
   socials: {
     width: '100%',
-    marginBottom: 24,
+    marginVertical: 10,
   },
   socialButton: {
     flexDirection: 'row',
@@ -145,13 +149,15 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   footer: {
+    fontSize: 13,
     color: '#fff',
-    fontSize: 16,
     textAlign: 'center',
-    marginTop: 12,
+    marginTop: 10,
+    marginBottom: 10,
   },
   login: {
-    color: MAGENTA,
+    color: '#D6006D',
     fontWeight: 'bold',
+    fontSize: 13,
   },
 }); 

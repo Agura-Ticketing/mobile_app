@@ -2,9 +2,10 @@ import React, { useRef } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, Dimensions, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-
+import { brand } from '@/constants/Colors';
+import PersonalInfoScreen from './PersonalInfoScreen';
 const { width } = Dimensions.get('window');
-const MAGENTA = '#D6006D';
+
 
 export default function AccountVerificationScreen() {
   const router = useRouter();
@@ -32,11 +33,11 @@ export default function AccountVerificationScreen() {
           </TouchableOpacity>
           <Text style={styles.heading}>Account Verification</Text>
         </View>
-        {/* Description */}
+       
         <Text style={styles.description}>
           We have sent verification code on your email or phone use it to activate your account
         </Text>
-        {/* Code Inputs */}
+       
         <View style={styles.codeRow}>
           {code.map((digit, idx) => (
             <TextInput
@@ -52,8 +53,8 @@ export default function AccountVerificationScreen() {
             />
           ))}
         </View>
-        {/* Verify Button */}
-        <TouchableOpacity style={styles.verifyButton} onPress={() => router.push('/personal-info')}>
+       
+        <TouchableOpacity style={styles.verifyButton} onPress={() => router.push('/(auth)/PersonalInfoScreen')}>
           <Text style={styles.verifyText}>Verify Account</Text>
         </TouchableOpacity>
       </View>
@@ -112,7 +113,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 6,
   },
   verifyButton: {
-    backgroundColor: MAGENTA,
+    backgroundColor: brand.primary,
     borderRadius: 32,
     paddingVertical: 18,
     width: '100%',

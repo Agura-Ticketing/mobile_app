@@ -3,9 +3,10 @@ import { View, Text, StyleSheet, TouchableOpacity, TextInput, Dimensions, Scroll
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
+import { brand } from '@/constants/Colors';
 
 const { width } = Dimensions.get('window');
-const MAGENTA = '#D6006D';
+
 
 export default function PersonalInfoScreen() {
   const router = useRouter();
@@ -29,18 +30,18 @@ export default function PersonalInfoScreen() {
   return (
     <ScrollView contentContainerStyle={styles.scrollContainer} showsVerticalScrollIndicator={false}>
       <View style={styles.container}>
-        {/* Back Arrow and Heading Row */}
+        
         <View style={styles.headerRow}>
           <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
             <Ionicons name="arrow-back" size={32} color="#fff" />
           </TouchableOpacity>
           <Text style={styles.heading}>Personal Information</Text>
         </View>
-        {/* Description */}
+        
         <Text style={styles.description}>
           Please fill in with your personal information
         </Text>
-        {/* Photo Picker */}
+        
         <TouchableOpacity style={styles.photoCircle} onPress={pickImage}>
           {image ? (
             <Image source={{ uri: image }} style={styles.photoPreview} />
@@ -51,7 +52,7 @@ export default function PersonalInfoScreen() {
         <TouchableOpacity onPress={pickImage}>
           <Text style={styles.addPhoto}>Add Photo</Text>
         </TouchableOpacity>
-        {/* Username Input */}
+       
         <TextInput
           style={styles.input}
           placeholder="Username"
@@ -59,7 +60,7 @@ export default function PersonalInfoScreen() {
           value={username}
           onChangeText={setUsername}
         />
-        {/* Gender Dropdown */}
+        
         <TouchableOpacity
           style={styles.input}
           onPress={() => setShowDropdown(!showDropdown)}
@@ -82,8 +83,8 @@ export default function PersonalInfoScreen() {
             </TouchableOpacity>
           </View>
         )}
-        {/* Next Button */}
-        <TouchableOpacity style={styles.nextButton} onPress={()=>router.push("/event-categories")}>
+       
+        <TouchableOpacity style={styles.nextButton} onPress={()=>router.push('/(auth)/EventCategoriesScreen')}>
           <Text style={styles.nextText}>Next</Text>
         </TouchableOpacity>
       </View>
@@ -141,7 +142,7 @@ const styles = StyleSheet.create({
     borderRadius: 50,
   },
   addPhoto: {
-    color: MAGENTA,
+    color: brand.primary,
     fontWeight: 'bold',
     fontSize: 18,
     marginBottom: 16,
@@ -172,7 +173,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
   },
   nextButton: {
-    backgroundColor: MAGENTA,
+    backgroundColor: brand.primary,
     borderRadius: 32,
     paddingVertical: 18,
     width: '100%',

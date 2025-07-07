@@ -6,45 +6,35 @@ import { useRouter } from 'expo-router';
 const { width } = Dimensions.get('window');
 const MAGENTA = '#D6006D';
 
-export default function ResetPasswordScreen() {
+export default function ForgotPasswordScreen() {
   const router = useRouter();
-  const [password, setPassword] = useState('');
-  const [confirm, setConfirm] = useState('');
+  const [user, setUser] = useState('');
 
   return (
     <ScrollView contentContainerStyle={styles.scrollContainer} showsVerticalScrollIndicator={false}>
       <View style={styles.container}>
-        {/* Back Arrow and Heading Row */}
+        
         <View style={styles.headerRow}>
           <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
             <Ionicons name="arrow-back" size={32} color="#fff" />
           </TouchableOpacity>
           <Text style={styles.heading}>Forgot Password</Text>
         </View>
-        {/* Description */}
+       
         <Text style={styles.description}>
-          Enter the new password for your account
+          Enter your phone number or email to receive the ressetion code for account recovery
         </Text>
-        {/* Input Fields */}
+        
         <TextInput
           style={styles.input}
-          placeholder="New Password"
+          placeholder="Phone Number or Gmail"
           placeholderTextColor="#ccc"
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
+          value={user}
+          onChangeText={setUser}
         />
-        <TextInput
-          style={styles.input}
-          placeholder="Confirm Password"
-          placeholderTextColor="#ccc"
-          value={confirm}
-          onChangeText={setConfirm}
-          secureTextEntry
-        />
-        {/* Save Button */}
-        <TouchableOpacity style={styles.saveButton} onPress={()=>router.push("/login")}>
-          <Text style={styles.saveText}>Save Password</Text>
+       
+        <TouchableOpacity style={styles.sendButton} onPress={() => router.push('/(auth)/ResetPasswordScreen')}>
+          <Text style={styles.sendText}>Send Verification Code</Text>
         </TouchableOpacity>
       </View>
     </ScrollView>
@@ -92,9 +82,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     color: '#fff',
     fontSize: 18,
-    marginBottom: 18,
+    marginBottom: 28,
   },
-  saveButton: {
+  sendButton: {
     backgroundColor: MAGENTA,
     borderRadius: 32,
     paddingVertical: 18,
@@ -103,7 +93,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
     marginBottom: 28,
   },
-  saveText: {
+  sendText: {
     color: '#fff',
     fontSize: 20,
     fontWeight: 'bold',

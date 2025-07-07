@@ -2,9 +2,18 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, Dimensions, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { brand } from '@/constants/Colors';
 
 const { width } = Dimensions.get('window');
-const MAGENTA = '#D6006D';
+
+
+function SocialIconButton({ icon, onPress }: { icon: React.ReactNode; onPress?: () => void }) {
+  return (
+    <TouchableOpacity style={styles.socialIconButton} onPress={onPress}>
+      {icon}
+    </TouchableOpacity>
+  );
+}
 
 function InputField({ placeholder, secureTextEntry = false, value, onChangeText }: any) {
   return (
@@ -19,38 +28,39 @@ function InputField({ placeholder, secureTextEntry = false, value, onChangeText 
   );
 }
 
-export default function LoginScreen() {
+export default function RegisterGmailScreen() {
   const router = useRouter();
-  const [user, setUser] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
 
   return (
     <ScrollView contentContainerStyle={styles.scrollContainer} showsVerticalScrollIndicator={false}>
       <View style={styles.container}>
-        {/* Back Arrow and Heading Row */}
+        
         <View style={styles.headerRow}>
           <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
             <Ionicons name="arrow-back" size={32} color="#fff" />
           </TouchableOpacity>
-          <Text style={styles.heading}>Login</Text>
+          <Text style={styles.heading}>Register with Gmail</Text>
         </View>
-        {/* Input Fields */}
-        <InputField placeholder="Phone Number or Gmail" value={user} onChangeText={setUser} />
+       
+        <InputField placeholder="Email" value={email} onChangeText={setEmail} />
+        <InputField placeholder="Phone Number" value={phone} onChangeText={setPhone} />
         <InputField placeholder="Password" value={password} onChangeText={setPassword} secureTextEntry />
-        {/* Forgot Password */}
+       
+        <TouchableOpacity style={styles.signupButton} onPress={() => router.push('./(auth)/AccountVerificationScreen')}>
+          <Text style={styles.signupText}>Sign Up</Text>
+        </TouchableOpacity>
+      
+        <View style={styles.socialIconRow}>
+          <SocialIconButton icon={<Ionicons name="logo-apple" size={32} color="#000" />} />
+          <SocialIconButton icon={<Ionicons name="logo-google" size={32} color="#EA4335" />} />
+          <SocialIconButton icon={<Ionicons name="call" size={32} color={brand.primary} />} />
+        </View>
      
-        <TouchableOpacity style={styles.forgotButton} onPress={() => router.push('/forgot-password')}>
-          <Text style={styles.forgotText}>Forgot Password</Text>
-        </TouchableOpacity>
-
-        {/* Login Button */}
-        <TouchableOpacity style={styles.loginButton}>
-          <Text style={styles.loginText}>Login</Text>
-        </TouchableOpacity>
-        {/* Footer */}
         <Text style={styles.footer}>
-          Don’t have an account ?{' '}
-          <Text style={styles.signup} onPress={() => router.push('/signup')}>Signup</Text>
+          Already have an account ? <Text style={styles.login} onPress={() => router.push('/(auth)/Login')}>Login</Text>
         </Text>
       </View>
     </ScrollView>
@@ -94,16 +104,8 @@ const styles = StyleSheet.create({
     fontSize: 18,
     marginBottom: 18,
   },
-  forgotButton: {
-    alignSelf: 'flex-start',
-    marginBottom: 18,
-  },
-  forgotText: {
-    color: '#fff',
-    fontSize: 15,
-  },
-  loginButton: {
-    backgroundColor: MAGENTA,
+  signupButton: {
+    backgroundColor: brand.primary,
     borderRadius: 32,
     paddingVertical: 18,
     width: '100%',
@@ -111,10 +113,26 @@ const styles = StyleSheet.create({
     marginTop: 8,
     marginBottom: 28,
   },
-  loginText: {
+  signupText: {
     color: '#fff',
     fontSize: 20,
     fontWeight: 'bold',
+  },
+  socialIconRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    width: '100%',
+    marginBottom: 32,
+    gap: 24,
+  },
+  socialIconButton: {
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    width: 70,
+    height: 56,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginHorizontal: 10,
   },
   footer: {
     color: '#fff',
@@ -122,8 +140,8 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 12,
   },
-  signup: {
-    color: MAGENTA,
+  login: {
+    color: brand.primary,
     fontWeight: 'bold',
   },
 }); 
