@@ -1,35 +1,39 @@
 {
   "expo": {
-    "name": "AguraTicketing",
-    "slug": "AguraTicketing",
+    "name": "Agura Ticketing App",
+    "slug": "agura-ticketing-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "aguraticketing",
-    "userInterfaceStyle": "automatic",
+    "scheme": "myapp",
+    "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/images/Splash_logo.png",
+      "image": "./assets/images/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#D6006D"
+      "backgroundColor": "#e6007e"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "app.company.reactnativeapp"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "package": "app.company.reactnativeapp"
     },
     "web": {
-      "bundler": "metro",
-      "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router"
+      [
+        "expo-router",
+        {
+          "origin": "http://localhost"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

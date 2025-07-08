@@ -1,94 +1,130 @@
-import React, { useEffect } from 'react';
-import { View, Image, StyleSheet, Dimensions, Text } from 'react-native';
+import React from 'react';
+import { View, Text, StyleSheet, Dimensions } from 'react-native';
+import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
+import Colors from '@/constants/colors';
+import Button from '@/components/Button';
+import Carousel from '@/components/Carousel';
+import Images from '@/constants/images';
 
-const { width, height } = Dimensions.get('window');
+const { height } = Dimensions.get('window');
 
 export default function OnboardingScreen() {
   const router = useRouter();
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      router.replace('./(auth)/signup');
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, [router]);
+  const handleLogin = () => {
+    router.push('/auth/login');
+   
+  };
+
+  const handleSignUp = () => {
+
+    router.push('/auth/register');
+  };
 
   return (
     <View style={styles.container}>
-      <View
-        style={[
-          styles.backgroundOverlay,
-          {
-            width: width * 1.1,
-            height: height * 0.7,
-            marginTop: height * 0.04,
-            marginBottom: height * 0.22,
-            marginLeft: -width * 0.15,
-            marginRight: -width * 0.05,
-          },
-        ]}
-      />
-      <Image
-        source={require('../assets/images/Splash_logo.png')}
-        style={styles.logo}
-        resizeMode="contain"
-      />
-      <View style={styles.progressContainer}>
-        <Image
-          source={require('../assets/images/perc.png')}
-          style={styles.progressImage}
-          resizeMode="contain"
-        />
-        <Text style={styles.progressText}>10%</Text>
+      
+      <View style={styles.carouselContainer}>
+        <Carousel>
+          <Image
+            source={{ uri: Images.concertImage1 }}
+            style={styles.image}
+            contentFit="cover"
+          />
+          <Image
+            source={{ uri: Images.concertImage2 }}
+            style={styles.image}
+            contentFit="cover"
+          />
+        </Carousel>
+      </View>
+
+      {/* 40% content area */}
+      <View style={styles.contentContainer}>
+        <Text style={styles.title}>
+          Enjoy Endless Events{'\n'}
+          Experiences with <Text style={styles.highlight}>Agura</Text>
+        </Text>
+
+        <Text style={styles.description}>
+          Aguraticketing platform is here for your events — grab your tickets and have fun, all in one place.
+        </Text>
+
+        <View style={styles.buttonRow}>
+          <Button
+            title="Login"
+            variant="primary"
+            style={styles.loginButton}
+            onPress={handleLogin}
+          />
+          <Button
+            title="Sign Up"
+            variant="outline"
+            style={styles.signUpButton}
+            onPress={handleSignUp}
+          />
+        </View>
       </View>
     </View>
   );
 }
 
-
-
+const SPACING = 24; 
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#D6006D',
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
+    backgroundColor: Colors.background,
   },
-  backgroundOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    backgroundColor: 'rgba(94, 39, 253, 0.25)',
-    borderColor: '#5E27FD',
-    borderWidth: 1,
-    borderRadius: 400,
-    zIndex: 1,
+  carouselContainer: {
+    height: height * 0.6,
+    width: '100%',
+    borderBottomLeftRadius: 30,
+    borderBottomRightRadius: 30,
+    overflow: 'hidden',
+    marginBottom: SPACING, 
   },
-  logo: {
-    width: width * 0.55,
-    height: height * 0.13,
-    zIndex: 2,
-    marginBottom: 40,
+  image: {
+    width: '100%',
+    height: '100%',
   },
-  progressContainer: {
-    alignItems: 'center',
-    marginTop: 50,
-    marginBottom: 64,
-    marginLeft: 199 - width / 2 + 43 / 2, 
-    marginRight: 198,
-    zIndex: 2,
+  contentContainer: {
+    flex: 1,
+    paddingHorizontal: SPACING,
+    paddingTop: SPACING,
+    paddingBottom: SPACING,
+    justifyContent: 'flex-start',
   },
-  progressImage: {
-    width: 43,
-    height: 55,
-  },
-  progressText: {
-    color: '#fff',
-    fontSize: 18,
-    marginTop: 8,
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: Colors.text,
     textAlign: 'center',
+    lineHeight: 32,
+    marginBottom: 25, 
   },
-}); 
+  highlight: {
+    color: Colors.primary,
+  },
+  description: {
+    fontSize: 16,
+    color: Colors.textSecondary,
+    textAlign: 'center',
+    lineHeight: 22,
+    marginBottom: 25, 
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 4,
+  },
+  loginButton: {
+    flex: 1,
+    marginRight: 8,
+  },
+  signUpButton: {
+    flex: 1,
+    marginLeft: 8,
+  },
+});

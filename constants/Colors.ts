@@ -1,27 +1,15 @@
-const tintColorLight = '#2f95dc';
-const tintColorDark = '#fff';
-
-export const brand = {
-
-       primary: "#D6006D",
-       secondary: "#",
-      
-
-}
-
 export default {
-  light: {
-    text: '#000',
-    background: '#fff',
-    tint: tintColorLight,
-    tabIconDefault: '#ccc',
-    tabIconSelected: tintColorLight,
-  },
-  dark: {
-    text: '#fff',
-    background: '#000',
-    tint: tintColorDark,
-    tabIconDefault: '#ccc',
-    tabIconSelected: tintColorDark,
-  },
+  primary: "#E6007E",
+  primaryLight: "#FF4DA6",
+  primaryDark: "#B3005F",
+  background: "#000000",
+  card: "#121212",
+  text: "#FFFFFF",
+  textSecondary: "#AAAAAA",
+  inputBackground: "#222222",
+  border: "#333333",
+  success: "#4CAF50",
+  error: "#F44336",
+  warning: "#FF9800",
+  info: "#2196F3",
 };
