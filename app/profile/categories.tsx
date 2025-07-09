@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     paddingHorizontal: 24,
-    paddingTop: 64, // ✅ More padding from top
+    paddingTop: 64, 
     paddingBottom: 40,
   },
   description: {
@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
   categoryCircle: {
     width: 80,
     height: 80,
-    borderRadius: 40, // ✅ Perfect circle
+    borderRadius: 40, 
     margin: 8,
   },
   saveButton: {

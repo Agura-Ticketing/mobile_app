@@ -23,7 +23,7 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
       onSeeAllPress();
     } else if (route) {
       try {
-        // 👇 Bypass type check safely
+        // 👇 Bypass type check safely will use it later
         router.push(route as any);
       } catch (error) {
         console.warn(`Navigation failed for route "${route}":`, error);

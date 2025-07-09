@@ -24,65 +24,54 @@ export const useAuthStore = create<AuthStore>()(
       error: null,
 
       setLoading: (isLoading) => set({ isLoading }),
-      
+
       setError: (error) => set({ error }),
-      
+
       login: async (credentials) => {
         set({ isLoading: true, error: null });
         try {
-          // Simulate API call
           await new Promise(resolve => setTimeout(resolve, 1000));
-          
-          // Mock successful login
           const user: User = {
             id: '1',
             email: credentials.identifier.includes('@') ? credentials.identifier : undefined,
             phone: !credentials.identifier.includes('@') ? credentials.identifier : undefined,
           };
-          
           set({ user, isAuthenticated: true, isLoading: false });
         } catch (error) {
           set({ error: 'Login failed. Please check your credentials.', isLoading: false });
         }
       },
-      
+
       register: async (userData) => {
         set({ isLoading: true, error: null });
         try {
-          // Simulate API call
           await new Promise(resolve => setTimeout(resolve, 1000));
-          
-          // Mock successful registration
           const user: User = {
             id: '1',
             email: userData.email,
             phone: userData.phone,
           };
-          
           set({ user, isAuthenticated: true, isLoading: false });
         } catch (error) {
           set({ error: 'Registration failed. Please try again.', isLoading: false });
         }
       },
-      
+
       logout: () => {
         set({ user: null, isAuthenticated: false });
       },
-      
+
       updateUser: (userData) => {
         const currentUser = get().user;
         if (currentUser) {
           set({ user: { ...currentUser, ...userData } });
         }
       },
-      
+
       verifyAccount: async (code) => {
         set({ isLoading: true, error: null });
         try {
-          // Simulate API call
           await new Promise(resolve => setTimeout(resolve, 1000));
-          
-          // Mock successful verification
           set({ isLoading: false });
           return Promise.resolve();
         } catch (error) {
@@ -90,14 +79,11 @@ export const useAuthStore = create<AuthStore>()(
           return Promise.reject(error);
         }
       },
-      
+
       resetPassword: async (email) => {
         set({ isLoading: true, error: null });
         try {
-          // Simulate API call
           await new Promise(resolve => setTimeout(resolve, 1000));
-          
-          // Mock successful password reset request
           set({ isLoading: false });
           return Promise.resolve();
         } catch (error) {
@@ -105,14 +91,11 @@ export const useAuthStore = create<AuthStore>()(
           return Promise.reject(error);
         }
       },
-      
+
       updatePassword: async (newPassword) => {
         set({ isLoading: true, error: null });
         try {
-          // Simulate API call
           await new Promise(resolve => setTimeout(resolve, 1000));
-          
-          // Mock successful password update
           set({ isLoading: false });
           return Promise.resolve();
         } catch (error) {

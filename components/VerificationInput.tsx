@@ -19,7 +19,7 @@ const VerificationInput: React.FC<VerificationInputProps> = ({ length = 5, onCod
   const inputRefs = useRef<Array<TextInput | null>>([]);
 
   useEffect(() => {
-    // Keep refs array in sync with length
+    
     inputRefs.current = inputRefs.current.slice(0, length);
   }, [length]);
 
@@ -28,7 +28,7 @@ const VerificationInput: React.FC<VerificationInputProps> = ({ length = 5, onCod
     newCode[index] = text;
     setCode(newCode);
 
-    // Auto-advance to next input
+   
     if (text && index < length - 1) {
       inputRefs.current[index + 1]?.focus();
     }
@@ -43,7 +43,6 @@ const VerificationInput: React.FC<VerificationInputProps> = ({ length = 5, onCod
 
   const handleKeyPress = (e: NativeSyntheticEvent<TextInputKeyPressEventData>, index: number) => {
     if (e.nativeEvent.key === 'Backspace' && !code[index] && index > 0) {
-      // Move focus to previous input on backspace if current is empty
       inputRefs.current[index - 1]?.focus();
     }
   };

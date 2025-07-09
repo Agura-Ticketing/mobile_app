@@ -9,6 +9,7 @@ import Header from '@/components/Header';
 import SocialLoginButton from '@/components/SocialLoginButton';
 import AuthLayout from '@/components/AuthLayout';
 
+
 export default function RegisterPhoneScreen() {
   const router = useRouter();
   const { register, isLoading, error } = useAuthStore();

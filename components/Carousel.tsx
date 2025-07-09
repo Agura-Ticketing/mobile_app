@@ -1,4 +1,4 @@
-// components/Carousel.tsx
+
 import React, { useRef, useState, useEffect } from 'react';
 import {
   View,
@@ -20,13 +20,13 @@ export default function Carousel({ children }: { children: React.ReactNode[] }) 
     setActiveIndex(index);
   };
 
-  // Auto-slide logic
+  // Auto-slide logic but will look at it later
   useEffect(() => {
     const interval = setInterval(() => {
       const nextIndex = (activeIndex + 1) % children.length;
       scrollRef.current?.scrollTo({ x: nextIndex * width, animated: true });
       setActiveIndex(nextIndex);
-    }, 4000); // 4 seconds
+    }, 3000); 
 
     return () => clearInterval(interval);
   }, [activeIndex]);

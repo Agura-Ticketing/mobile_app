@@ -8,7 +8,7 @@ export default function ModalScreen() {
       <View style={styles.separator} />
       <Text>This is an example modal. You can edit it in app/modal.tsx.</Text>
 
-      {/* Use a light status bar on iOS to account for the black space above the modal */}
+      {/*  a light status bar on iOS to account for the black space above the modal still under development */}
       <StatusBar style={Platform.OS === "ios" ? "light" : "auto"} />
     </View>
   );

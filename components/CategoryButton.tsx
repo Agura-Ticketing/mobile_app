@@ -7,7 +7,7 @@ interface CategoryButtonProps {
   category: EventCategory;
   selected: boolean;
   onPress: () => void;
-  style?: ViewStyle; // ✅ Add optional style prop
+  style?: ViewStyle; 
 }
 
 const CategoryButton: React.FC<CategoryButtonProps> = ({
@@ -21,7 +21,7 @@ const CategoryButton: React.FC<CategoryButtonProps> = ({
       style={[
         styles.container,
         selected && styles.selectedContainer,
-        style, // ✅ Apply custom external styles
+        style, 
       ]}
       onPress={onPress}
     >
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
   container: {
     width: 80,
     height: 80,
-    borderRadius: 40, // ✅ Circular shape
+    borderRadius: 40, 
     backgroundColor: Colors.card,
     alignItems: 'center',
     justifyContent: 'center',

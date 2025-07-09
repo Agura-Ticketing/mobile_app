@@ -28,7 +28,7 @@ const Header: React.FC<HeaderProps> = ({
 
   const profileImageSource = user?.profileImage
     ? { uri: user.profileImage }
-    : require('@/assets/images/profile.jpg'); // ✅ Use local fallback image
+    : require('@/assets/images/profile.jpg'); 
 
   return (
     <View style={styles.container}>

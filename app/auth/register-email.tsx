@@ -67,7 +67,7 @@ export default function RegisterEmailScreen() {
   };
 
   const handleSocialLogin = (provider: string) => {
-    // Implement social auth in real app
+    // Implement social auth later
     router.push('/profile/setup');
   };
 

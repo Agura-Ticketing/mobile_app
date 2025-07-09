@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
   },
   carouselContainer: {
-    height: height * 0.6, // 60% screen height
+    height: height * 0.6, 
     width: '100%',
     borderBottomLeftRadius: 30,
     borderBottomRightRadius: 30,
