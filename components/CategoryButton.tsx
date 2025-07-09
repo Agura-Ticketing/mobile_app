@@ -1,5 +1,5 @@
 import React from 'react';
-import { TouchableOpacity, Text, StyleSheet } from 'react-native';
+import { TouchableOpacity, Text, StyleSheet, ViewStyle } from 'react-native';
 import Colors from '@/constants/colors';
 import { EventCategory } from '@/mocks/events';
 
@@ -7,18 +7,21 @@ interface CategoryButtonProps {
   category: EventCategory;
   selected: boolean;
   onPress: () => void;
+  style?: ViewStyle; // ✅ Add optional style prop
 }
 
 const CategoryButton: React.FC<CategoryButtonProps> = ({
   category,
   selected,
   onPress,
+  style,
 }) => {
   return (
     <TouchableOpacity
       style={[
         styles.container,
         selected && styles.selectedContainer,
+        style, // ✅ Apply custom external styles
       ]}
       onPress={onPress}
     >
@@ -36,14 +39,13 @@ const CategoryButton: React.FC<CategoryButtonProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 50,
+    width: 80,
+    height: 80,
+    borderRadius: 40, // ✅ Circular shape
     backgroundColor: Colors.card,
     alignItems: 'center',
     justifyContent: 'center',
-    margin: 6,
-    minWidth: 80,
+    margin: 8,
   },
   selectedContainer: {
     backgroundColor: Colors.primary,
@@ -52,6 +54,7 @@ const styles = StyleSheet.create({
     color: Colors.text,
     fontWeight: '500',
     fontSize: 14,
+    textAlign: 'center',
   },
   selectedText: {
     color: Colors.text,

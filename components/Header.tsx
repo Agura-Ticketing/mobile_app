@@ -26,6 +26,10 @@ const Header: React.FC<HeaderProps> = ({
   const router = useRouter();
   const { user } = useAuthStore();
 
+  const profileImageSource = user?.profileImage
+    ? { uri: user.profileImage }
+    : require('@/assets/images/profile.jpg'); // ✅ Use local fallback image
+
   return (
     <View style={styles.container}>
       <View style={styles.leftContainer}>
@@ -52,14 +56,10 @@ const Header: React.FC<HeaderProps> = ({
           </TouchableOpacity>
         )}
 
-        {showProfile && user && (
+        {showProfile && (
           <TouchableOpacity style={styles.profileButton} onPress={() => router.push('/profile')}>
             <Image
-              source={{
-                uri:
-                  user.profileImage ||
-                  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80',
-              }}
+              source={profileImageSource}
               style={styles.profileImage}
             />
           </TouchableOpacity>
@@ -103,6 +103,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     color: Colors.text,
+    marginLeft: 8,
   },
   iconButton: {
     marginLeft: 16,

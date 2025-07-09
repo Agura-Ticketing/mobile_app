@@ -1,11 +1,13 @@
 import React from 'react';
-import { TouchableOpacity, Text, StyleSheet, ViewStyle } from 'react-native';
 import {
-  AntDesign,
-  MaterialIcons,
-  Ionicons,
-} from '@expo/vector-icons';
-import Colors from '@/constants/colors';
+  TouchableOpacity,
+  Text,
+  StyleSheet,
+  ViewStyle,
+  Image,
+  View,
+} from 'react-native';
+import Colors from '../constants/colors';
 
 type SocialProvider = 'apple' | 'google' | 'gmail' | 'phone';
 
@@ -16,37 +18,28 @@ interface SocialLoginButtonProps {
   showText?: boolean;
 }
 
+const iconMap: Record<SocialProvider, any> = {
+  apple: require('../assets/icons/apple.png'),
+  google: require('../assets/icons/google.png'),
+  gmail: require('../assets/icons/gmail.png'),
+  phone: require('../assets/icons/phone.png'),
+};
+
+const textMap: Record<SocialProvider, string> = {
+  apple: 'Register with Apple',
+  google: 'Register with Google',
+  gmail: 'Register with Gmail',
+  phone: 'Register with Phone',
+};
+
 const SocialLoginButton: React.FC<SocialLoginButtonProps> = ({
   provider,
   onPress,
   style,
   showText = true,
 }) => {
-  const getIcon = () => {
-    switch (provider) {
-      case 'apple':
-        return <AntDesign name="apple1" size={22} color="#000" />;
-      case 'google':
-        return <AntDesign name="google" size={22} color="#DB4437" />;
-      case 'gmail':
-        return <MaterialIcons name="email" size={22} color="#EA4335" />;
-      case 'phone':
-        return <Ionicons name="call" size={22} color="#34A853" />;
-    }
-  };
-
-  const getText = () => {
-    switch (provider) {
-      case 'apple':
-        return 'Register with Apple';
-      case 'google':
-        return 'Register with Google';
-      case 'gmail':
-        return 'Register with Gmail';
-      case 'phone':
-        return 'Register with Phone';
-    }
-  };
+  const iconSource = iconMap[provider];
+  const buttonText = textMap[provider];
 
   return (
     <TouchableOpacity
@@ -54,8 +47,10 @@ const SocialLoginButton: React.FC<SocialLoginButtonProps> = ({
       onPress={onPress}
       activeOpacity={0.85}
     >
-      {getIcon()}
-      {showText && <Text style={[styles.text]}>{getText()}</Text>}
+      <View style={styles.iconWrapper}>
+        <Image source={iconSource} style={styles.icon} resizeMode="cover" />
+      </View>
+      {showText && <Text style={styles.text}>{buttonText}</Text>}
     </TouchableOpacity>
   );
 };
@@ -64,19 +59,33 @@ const styles = StyleSheet.create({
   button: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     backgroundColor: Colors.card,
     borderRadius: 50,
     paddingVertical: 14,
     paddingHorizontal: 20,
     marginVertical: 8,
   },
-  text: {
-    fontWeight: '500',
-    marginLeft: 12,
-    fontSize: 16,
-    color: Colors.text,
+  iconWrapper: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
+  icon: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+  },
+  text: {
+  fontWeight: '500',
+  marginLeft: 12,
+  fontSize: 16,
+  color: '#000', 
+},
+
 });
 
 export default SocialLoginButton;

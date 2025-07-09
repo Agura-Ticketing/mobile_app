@@ -1,5 +1,11 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+} from 'react-native';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import Colors from '@/constants/colors';
@@ -16,7 +22,7 @@ export default function RegisterScreen() {
   const handleLogin = () => router.push('/auth/login');
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView style={styles.container} contentContainerStyle={styles.scrollContent}>
       <Header title="Don't Have Account?" showBack />
 
       <View style={styles.content}>
@@ -38,10 +44,26 @@ export default function RegisterScreen() {
         </Text>
 
         <View style={styles.socialButtonsContainer}>
-          <SocialLoginButton provider="apple" onPress={handleRegisterWithApple} />
-          <SocialLoginButton provider="google" onPress={handleRegisterWithGoogle} />
-          <SocialLoginButton provider="gmail" onPress={handleRegisterWithGmail} />
-          <SocialLoginButton provider="phone" onPress={handleRegisterWithPhone} />
+          <SocialLoginButton
+            provider="apple"
+            onPress={handleRegisterWithApple}
+            style={styles.socialButton}
+          />
+          <SocialLoginButton
+            provider="google"
+            onPress={handleRegisterWithGoogle}
+            style={styles.socialButton}
+          />
+          <SocialLoginButton
+            provider="gmail"
+            onPress={handleRegisterWithGmail}
+            style={styles.socialButton}
+          />
+          <SocialLoginButton
+            provider="phone"
+            onPress={handleRegisterWithPhone}
+            style={styles.socialButton}
+          />
         </View>
 
         <View style={styles.loginContainer}>
@@ -59,6 +81,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.background,
+  },
+  scrollContent: {
+    flexGrow: 1,
   },
   content: {
     flex: 1,
@@ -96,6 +121,10 @@ const styles = StyleSheet.create({
   socialButtonsContainer: {
     width: '100%',
     marginBottom: 24,
+  },
+  socialButton: {
+    backgroundColor: '#fff',
+    marginBottom: 12,
   },
   loginContainer: {
     flexDirection: 'row',

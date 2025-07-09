@@ -45,7 +45,7 @@ export default function ResetPasswordScreen() {
     
     try {
       await updatePassword(newPassword);
-      router.replace('/auth/login');
+      router.replace('/auth/verification');
     } catch (error) {
       // Error is handled in the store
     }

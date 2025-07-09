@@ -1,42 +1,38 @@
 import React from 'react';
-import { View, TextInput, StyleSheet, TouchableOpacity } from 'react-native';
-import { Search, X } from 'lucide-react-native';
+import { View, TextInput, StyleSheet } from 'react-native';
+import { Search } from 'lucide-react-native';
 import Colors from '@/constants/colors';
 
 interface SearchBarProps {
+  placeholder?: string;
   value: string;
   onChangeText: (text: string) => void;
-  onSubmit?: () => void;
-  placeholder?: string;
+  onSearchPress?: () => void;
 }
 
 const SearchBar: React.FC<SearchBarProps> = ({
+  placeholder = 'Search...',
   value,
   onChangeText,
-  onSubmit,
-  placeholder = 'Search Event',
+  onSearchPress,
 }) => {
-  const handleClear = () => {
-    onChangeText('');
-  };
-
   return (
     <View style={styles.container}>
-      <Search size={20} color={Colors.textSecondary} style={styles.searchIcon} />
       <TextInput
         style={styles.input}
+        placeholder={placeholder}
+        placeholderTextColor="#888"
         value={value}
         onChangeText={onChangeText}
-        onSubmitEditing={onSubmit}
-        placeholder={placeholder}
-        placeholderTextColor={Colors.textSecondary}
         returnKeyType="search"
+        onSubmitEditing={onSearchPress}
       />
-      {value.length > 0 && (
-        <TouchableOpacity onPress={handleClear} style={styles.clearButton}>
-          <X size={18} color={Colors.textSecondary} />
-        </TouchableOpacity>
-      )}
+      <Search
+        size={20}
+        color="#000"
+        onPress={onSearchPress}
+        style={styles.icon}
+      />
     </View>
   );
 };
@@ -45,24 +41,20 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.text,
-    borderRadius: 50,
-    paddingHorizontal: 16,
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    paddingHorizontal: 12,
     height: 48,
-    width: '100%',
-  },
-  searchIcon: {
-    marginRight: 8,
   },
   input: {
     flex: 1,
-    height: '100%',
-    color: Colors.background,
-    fontSize: 16,
-   
+    color: '#000',
+    fontSize: 14,
+    paddingVertical: 0,
+    paddingRight: 8,
   },
-  clearButton: {
-    padding: 4,
+  icon: {
+    marginLeft: 4,
   },
 });
 

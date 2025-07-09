@@ -12,36 +12,32 @@ export default function LoginScreen() {
   const router = useRouter();
   const { login, isLoading, error } = useAuthStore();
 
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
+  const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [validationErrors, setValidationErrors] = useState({
-    email: '',
-    phone: '',
+    identifier: '',
     password: '',
   });
 
   const validateForm = () => {
-    const errors = { email: '', phone: '', password: '' };
-    if (!email && !phone) {
-      errors.email = 'Enter email or phone';
-      errors.phone = 'Enter email or phone';
-    }
+    const errors = { identifier: '', password: '' };
+
+    if (!identifier) errors.identifier = 'Enter phone number or email';
     if (!password) errors.password = 'Please enter your password';
+
     setValidationErrors(errors);
-    return (!errors.email && !errors.phone && !errors.password);
+
+    return !errors.identifier && !errors.password;
   };
 
   const handleLogin = async () => {
     if (!validateForm()) return;
 
-    const identifier = email || phone;
-
     try {
       await login({ identifier, password });
       router.replace('/(tabs)');
     } catch {
-      // handled in store
+      // error handled in store
     }
   };
 
@@ -52,20 +48,13 @@ export default function LoginScreen() {
       <View style={styles.content}>
         <View style={styles.inputContainer}>
           <Input
-            placeholder="Email"
-            value={email}
-            onChangeText={setEmail}
-            error={validationErrors.email}
+            placeholder="Phone Number or Email"
+            value={identifier}
+            onChangeText={setIdentifier}
+            error={validationErrors.identifier}
             autoCapitalize="none"
             keyboardType="email-address"
-          />
-
-          <Input
-            placeholder="Phone Number"
-            value={phone}
-            onChangeText={setPhone}
-            error={validationErrors.phone}
-            keyboardType="phone-pad"
+          
           />
 
           <Input
@@ -74,13 +63,14 @@ export default function LoginScreen() {
             onChangeText={setPassword}
             error={validationErrors.password}
             isPassword
+         
           />
 
           <TouchableOpacity
             onPress={() => router.push('/auth/forgot-password')}
             style={styles.forgotPasswordLink}
           >
-            <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
+            <Text style={styles.forgotPasswordText}>Forgot Password</Text>
           </TouchableOpacity>
         </View>
 

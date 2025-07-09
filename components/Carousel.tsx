@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
+// components/Carousel.tsx
+import React, { useRef, useState, useEffect } from 'react';
 import {
   View,
   ScrollView,
@@ -7,137 +8,77 @@ import {
   NativeSyntheticEvent,
   NativeScrollEvent,
 } from 'react-native';
-import Colors from '@/constants/colors';
-
-interface CarouselProps {
-  children: React.ReactNode[];
-  autoPlay?: boolean;
-  interval?: number;
-  showIndicator?: boolean;
-  indicatorActiveColor?: string;
-  indicatorInactiveColor?: string;
-}
 
 const { width } = Dimensions.get('window');
 
-const Carousel: React.FC<CarouselProps> = ({
-  children,
-  autoPlay = true,
-  interval = 3000,
-  showIndicator = true,
-  indicatorActiveColor = Colors.primary,
-  indicatorInactiveColor = Colors.card,
-}) => {
+export default function Carousel({ children }: { children: React.ReactNode[] }) {
+  const scrollRef = useRef<ScrollView>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const scrollViewRef = useRef<ScrollView>(null);
 
-  // ✅ FIX: Compatible with React Native's timer return type
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const indexRef = useRef(0);
-
-  const scrollToIndex = (index: number) => {
-    scrollViewRef.current?.scrollTo({
-      x: index * width,
-      animated: true,
-    });
+  const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const index = Math.round(event.nativeEvent.contentOffset.x / width);
     setActiveIndex(index);
-    indexRef.current = index;
   };
 
-  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const contentOffsetX = event.nativeEvent.contentOffset.x;
-    const newIndex = Math.round(contentOffsetX / width);
-    if (newIndex !== activeIndex) {
-      setActiveIndex(newIndex);
-      indexRef.current = newIndex;
-    }
-  };
-
+  // Auto-slide logic
   useEffect(() => {
-    if (autoPlay && children.length > 1) {
-      timerRef.current = setInterval(() => {
-        const nextIndex = (indexRef.current + 1) % children.length;
-        scrollToIndex(nextIndex);
-      }, interval);
-    }
+    const interval = setInterval(() => {
+      const nextIndex = (activeIndex + 1) % children.length;
+      scrollRef.current?.scrollTo({ x: nextIndex * width, animated: true });
+      setActiveIndex(nextIndex);
+    }, 4000); // 4 seconds
 
-    return () => {
-      if (timerRef.current !== null) {
-        clearInterval(timerRef.current);
-        timerRef.current = null;
-      }
-    };
-  }, [autoPlay, children.length, interval]);
-
-  if (!children || children.length === 0) {
-    return null;
-  }
+    return () => clearInterval(interval);
+  }, [activeIndex]);
 
   return (
-    <View style={styles.container}>
+    <View>
       <ScrollView
-        ref={scrollViewRef}
+        ref={scrollRef}
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
-        onScroll={handleScroll}
+        onScroll={onScroll}
         scrollEventThrottle={16}
-        style={styles.scrollView}
       >
         {children.map((child, index) => (
-          <View key={`carousel-item-${index}`} style={styles.slide}>
+          <View key={index} style={{ width }}>
             {child}
           </View>
         ))}
       </ScrollView>
 
-      {showIndicator && (
-        <View style={styles.indicatorContainer}>
-          {children.map((_, index) => (
-            <View
-              key={`indicator-${index}`}
-              style={[
-                styles.indicator,
-                {
-                  backgroundColor:
-                    index === activeIndex
-                      ? indicatorActiveColor
-                      : indicatorInactiveColor,
-                  width: index === activeIndex ? 24 : 8,
-                },
-              ]}
-            />
-          ))}
-        </View>
-      )}
+      <View style={styles.pagination}>
+        {children.map((_, index) => (
+          <View
+            key={index}
+            style={[
+              styles.dot,
+              index === activeIndex ? styles.activeDot : styles.inactiveDot,
+            ]}
+          />
+        ))}
+      </View>
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
-  container: {
-    width: '100%',
-  },
-  scrollView: {
-    width: '100%',
-  },
-  slide: {
-    width,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  indicatorContainer: {
+  pagination: {
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: 16,
+    marginTop: 12,
   },
-  indicator: {
+  dot: {
+    width: 8,
     height: 8,
     borderRadius: 4,
-    marginHorizontal: 4,
+    marginHorizontal: 5,
+  },
+  activeDot: {
+    backgroundColor: '#fff',
+  },
+  inactiveDot: {
+    backgroundColor: 'rgba(255,255,255,0.4)',
   },
 });
-
-export default Carousel;

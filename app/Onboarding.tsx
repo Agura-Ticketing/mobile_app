@@ -7,24 +7,22 @@ import Button from '@/components/Button';
 import Carousel from '@/components/Carousel';
 import Images from '@/constants/images';
 
-const { height } = Dimensions.get('window');
+const { height, width } = Dimensions.get('window');
 
 export default function OnboardingScreen() {
   const router = useRouter();
 
   const handleLogin = () => {
     router.push('/auth/login');
-   
   };
 
   const handleSignUp = () => {
-
     router.push('/auth/register');
   };
 
   return (
     <View style={styles.container}>
-      
+      {/* Carousel Area */}
       <View style={styles.carouselContainer}>
         <Carousel>
           <Image
@@ -40,7 +38,7 @@ export default function OnboardingScreen() {
         </Carousel>
       </View>
 
-      {/* 40% content area */}
+      {/* Content Area */}
       <View style={styles.contentContainer}>
         <Text style={styles.title}>
           Enjoy Endless Events{'\n'}
@@ -48,7 +46,7 @@ export default function OnboardingScreen() {
         </Text>
 
         <Text style={styles.description}>
-          Aguraticketing platform is here for your events — grab your tickets and have fun, all in one place.
+          Agura ticketing platform is here for your events — grab your tickets and have fun, all in one place.
         </Text>
 
         <View style={styles.buttonRow}>
@@ -70,7 +68,7 @@ export default function OnboardingScreen() {
   );
 }
 
-const SPACING = 24; 
+const SPACING = 24;
 
 const styles = StyleSheet.create({
   container: {
@@ -78,23 +76,21 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
   },
   carouselContainer: {
-    height: height * 0.6,
+    height: height * 0.6, // 60% screen height
     width: '100%',
     borderBottomLeftRadius: 30,
     borderBottomRightRadius: 30,
     overflow: 'hidden',
-    marginBottom: SPACING, 
+    marginBottom: SPACING,
   },
   image: {
-    width: '100%',
+    width,
     height: '100%',
   },
   contentContainer: {
     flex: 1,
     paddingHorizontal: SPACING,
     paddingTop: SPACING,
-    paddingBottom: SPACING,
-    justifyContent: 'flex-start',
   },
   title: {
     fontSize: 24,
@@ -102,7 +98,7 @@ const styles = StyleSheet.create({
     color: Colors.text,
     textAlign: 'center',
     lineHeight: 32,
-    marginBottom: 25, 
+    marginBottom: SPACING / 1.5,
   },
   highlight: {
     color: Colors.primary,
@@ -112,12 +108,11 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
     textAlign: 'center',
     lineHeight: 22,
-    marginBottom: 25, 
+    marginBottom: SPACING,
   },
   buttonRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 4,
   },
   loginButton: {
     flex: 1,

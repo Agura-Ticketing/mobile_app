@@ -28,7 +28,7 @@ export default function ForgotPasswordScreen() {
     if (!validateForm()) return;
     try {
       await resetPassword(identifier);
-      router.push('/auth/verification');
+      router.push('/auth/reset-password');
     } catch {
       // handled in store
     }
