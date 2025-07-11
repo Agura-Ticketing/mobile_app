@@ -5,7 +5,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Calendar, MapPin, Clock, Share2 } from 'lucide-react-native';
 import { useEventsStore } from '@/store/events-store';
-import Colors from '@/constants/colors';
+import Colors from '@/constants/Colors';
 import Button from '@/components/Button';
 import Header from '@/components/Header';
 

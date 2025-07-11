@@ -7,7 +7,7 @@ import {
   Image,
   View,
 } from 'react-native';
-import Colors from '../constants/colors';
+import Colors from '../constants/Colors';
 
 type SocialProvider = 'apple' | 'google' | 'gmail' | 'phone';
 

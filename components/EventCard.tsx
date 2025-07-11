@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity, Dimensions } from 'react-nati
 import { Image } from 'expo-image';
 import { Calendar, MapPin, ArrowUpRight } from 'lucide-react-native';
 import { Link } from 'expo-router';
-import Colors from '@/constants/colors';
+import Colors from '@/constants/Colors';
 import { Event } from '@/mocks/events';
 
 interface EventCardProps {

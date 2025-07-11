@@ -3,7 +3,7 @@ import { View, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useEventsStore } from '@/store/events-store';
-import Colors from '@/constants/colors';
+import Colors from '@/constants/Colors';
 import Header from '@/components/Header';
 import EventCard from '@/components/EventCard';
 import Carousel from '@/components/Carousel';

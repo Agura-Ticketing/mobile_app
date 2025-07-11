@@ -1,7 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import { Stack } from 'expo-router';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import Colors from '@/constants/colors';
+import Colors from '@/constants/Colors';
 
 export default function RootLayout() {
   return (

@@ -3,7 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAuthStore } from '@/store/auth-store';
-import Colors from '@/constants/colors';
+import Colors from '@/constants/Colors';
 
 export default function SplashScreen() {
   const router = useRouter();
@@ -32,7 +32,7 @@ export default function SplashScreen() {
         if (isAuthenticated) {
           router.replace('/(tabs)');
         } else {
-          router.replace('/onboarding');
+          router.replace('./onboarding');
         }
       }, 500);
     }
