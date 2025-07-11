@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, Dimensions } from 'react-native';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
-import Colors from '@/constants/colors';
+import Colors from '@/constants/Colors';
 import Button from '@/components/Button';
 import Carousel from '@/components/Carousel';
 import Images from '@/constants/images';
@@ -22,7 +22,7 @@ export default function OnboardingScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Carousel Area */}
+    
       <View style={styles.carouselContainer}>
         <Carousel>
           <Image

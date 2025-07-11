@@ -8,7 +8,7 @@ import {
   ViewStyle,
   TextStyle,
 } from 'react-native';
-import Colors from '@/constants/colors';
+import Colors from '@/constants/Colors';
 
 interface ButtonProps extends TouchableOpacityProps {
   title: string;

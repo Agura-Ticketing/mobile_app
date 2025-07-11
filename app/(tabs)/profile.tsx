@@ -5,7 +5,7 @@ import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LogOut, Settings, CreditCard, Bell, HelpCircle } from 'lucide-react-native';
 import { useAuthStore } from '@/store/auth-store';
-import Colors from '@/constants/colors';
+import Colors from '@/constants/Colors';
 import Header from '@/components/Header';
 
 interface ProfileOptionProps {
@@ -29,7 +29,7 @@ export default function ProfileScreen() {
 
   const handleLogout = () => {
     logout();
-    router.replace('/onboarding');
+    router.replace('./onboarding');
   };
 
   return (

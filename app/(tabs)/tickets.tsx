@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useEventsStore } from '@/store/events-store';
-import Colors from '@/constants/colors';
+import Colors from '@/constants/Colors';
 import Header from '@/components/Header';
 import EventCard from '@/components/EventCard';
 import SectionHeader from '@/components/SectionHeader';

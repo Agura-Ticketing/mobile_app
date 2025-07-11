@@ -4,9 +4,11 @@
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
-    "start": "bunx rork start -p wx31x6p4e5hyksa80kkqi --tunnel",
-    "start-web": "bunx rork start -p wx31x6p4e5hyksa80kkqi --web --tunnel",
-    "start-web-dev": "DEBUG=expo* bunx rork start -p wx31x6p4e5hyksa80kkqi --web --tunnel"
+    "start": "node init && npx expo start",
+    "start-web": "node init && npx expo start --web",
+    "android": "npx expo run:android",
+    "ios": "npx expo run:ios",
+    "web": "npx expo start --web"
   },
   "dependencies": {
     "@expo/vector-icons": "^14.1.0",
@@ -28,8 +30,9 @@
     "expo-symbols": "~0.4.4",
     "expo-system-ui": "~5.0.6",
     "expo-web-browser": "14.2.0",
-    "lucide-react-native": "^0.475.0",
+    "lucide-react-native": "^0.300.0",
     "nativewind": "^4.1.23",
+    "prop-types": "^15.8.1",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "react-native": "0.79.5",

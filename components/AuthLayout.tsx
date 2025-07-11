@@ -1,6 +1,6 @@
 import React, { ReactNode } from 'react';
 import { View, StyleSheet, StatusBar, SafeAreaView } from 'react-native';
-import Colors from '@/constants/colors';
+import Colors from '@/constants/Colors';
 
 interface AuthLayoutProps {
   children: ReactNode;

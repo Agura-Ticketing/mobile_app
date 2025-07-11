@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '@/store/auth-store';
-import Colors from '@/constants/colors';
+import Colors from '@/constants/Colors';
 import Button from '@/components/Button';
 import Header from '@/components/Header';
 import VerificationInput from '@/components/VerificationInput';
